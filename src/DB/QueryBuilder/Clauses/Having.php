@@ -40,7 +40,7 @@ class Having {
 	 * @param  string  $comparisonOperator
 	 * @param  string|int  $value
 	 * @param  string|null  $logicalOperator
-	 * @param  string  $mathFunction
+	 * @param  string|null  $mathFunction
 	 */
 	public function __construct( $column, $comparisonOperator, $value, $logicalOperator, $mathFunction = null ) {
 		$this->column			 = trim( $column );
@@ -107,12 +107,12 @@ class Having {
 
 
 	/**
-	 * @param  string  $mathFunction
+	 * @param  string|null  $mathFunction
 	 *
 	 * @return string|null
 	 */
 	private function getMathFunction( $mathFunction ) {
-		if ( array_key_exists( $mathFunction, Math::getTypes() ) ) {
+		if ( null !== $mathFunction && array_key_exists( $mathFunction, Math::getTypes() ) ) {
 			return $mathFunction;
 		}
 
